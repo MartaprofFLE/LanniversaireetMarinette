@@ -1,0 +1,108 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1"><title>On l’invite ? · Amitié</title>
+<style>
+*{box-sizing:border-box}body{max-width:980px;margin:auto;padding:20px;background:#f7f4ed;color:#172e3e;font:17px/1.5 system-ui}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}small,b,summary{color:#9e3644;font-weight:700}h1,h2{font: bold 42px/1.1 Georgia;margin:12px 0}h2{font-size:29px}em{color:#ad3445}p{margin:10px 0}section,article{background:white;border-radius:20px;padding:20px;margin:16px 0}section{background:#152c3b;color:white;padding:13px}iframe{display:block;width:100%;aspect-ratio:16/9;border:0;max-width:100vh;margin:0 auto 12px;border-radius:12px;background:#0d202e}button,select,input,textarea{font:inherit;border:1px solid #ccd3d5;border-radius:10px;padding:9px 13px;background:white;color:#172e3e;max-width:100%}button,summary{cursor:pointer}button:hover,.on{background:#b3ead9;color:#123440}.go{background:#9e3644;color:white;border:0}.row{justify-content:center}nav button{flex:auto}textarea,input{display:block;width:100%;margin:6px 0}textarea{min-height:84px}label{display:block;margin:15px 0;font-weight:600}select{font-weight:400}label select{display:block;margin-top:6px}details,.box{background:#f6f2ec;border-radius:12px;padding:14px;margin:12px 0;color:#1b3444}a{color:inherit}.good{color:#006452}.bad{color:#a63636}output{display:block;font-size:15px}#printout,[hidden]{display:none!important}.wide{max-width:none;padding:0;background:#152c3b}.wide>*:not(section){display:none}.wide section{margin:0}.wide iframe{max-width:136vh}#status{text-align:center;font-size:15px}#tip{font-size:clamp(18px,2.1vw,27px);text-align:center;background:#284455;padding:8px;border-radius:10px} @media(max-width:600px){body{padding:9px;font-size:16px}article{padding:15px}section{padding:6px}button{padding:8px;font-size:15px}h1{font-size:34px}}@media print{body>*{display:none!important}body #printout{display:block!important;white-space:pre-wrap;overflow-wrap:anywhere}body{padding:0;background:white;font-size:11pt}#printout div{break-inside:avoid;margin:12px 0}}
+#alert{padding:14px;background:#fff0d6;color:#633418;border-radius:12px;margin:10px auto}#direct{display:inline-block;background:#b3ead9;color:#152c3b;border-radius:10px;padding:10px;font-weight:bold;text-decoration:none}#outside{color:#d1ede9}#status{font-weight:bold}#frame:empty{display:none}#chat{background:#f7f6f1;padding:18px;border-radius:20px;margin:12px 0}.bubble{position:relative;width:80%;background:#dbf3ea;border-radius:18px 18px 18px 3px;padding:12px 16px;margin:0 0 15px;--fill:#dbf3ea}.bubble.even{margin-left:auto;background:#e6e8fe;--fill:#e6e8fe;border-radius:18px 18px 3px 18px}.bubble:before{content:'';position:absolute;bottom:0;left:-9px;border-bottom:12px solid var(--fill);border-left:11px solid transparent}.even:before{left:auto;right:-9px;transform:scaleX(-1)}.bubble label{margin:0}.bubble textarea{min-height:48px;resize:vertical;font-weight:400;line-height:1.45;border-color:transparent}.bubble details{margin:0;padding:0;background:transparent;font-size:15px}.bubble summary{color:#23564f}.even summary{color:#42488c}.roles{display:grid;grid-template-columns:1fr 1fr;gap:12px}.roles div{padding:14px;border-radius:14px;background:#dbf3ea}.roles div+div{background:#e6e8fe}#counter{font-weight:bold;color:#175e52}.turn{color:#184e48}.even .turn{color:#393d82}#printout .newpage{break-before:page;font-size:16pt;font-weight:bold}#printout .voice{background:#def4ec;padding:9px;width:86%;border-left:4px solid #19745d}#printout .voice.even{background:#ededff;margin-left:auto;border-color:#6167b2} @media(max-width:600px){.roles{grid-template-columns:1fr}.bubble{width:94%;padding:10px}#chat{padding:12px}} </style>
+<header><small>V5 &nbsp; / &nbsp; FRANÇAIS &nbsp; / &nbsp; A1–A2 &nbsp; · &nbsp; MIRACULOUS</small><span id=saved></span></header>
+<h1>On l’invite <em>?</em></h1><p>Une fête, une soirée et une décision à prendre. Comment faire une place à tout le monde ?</p>
+<nav id=nav></nav>
+<section id=cinema>
+<div id=frame></div>
+
+<div class=row><a id=direct target=_blank rel=noopener>Obrir el fragment a YouTube ↗</a></div>
+<p style="text-align:center;font-size:14px" id=outside></p><div id=tip hidden></div>
+<div class=row><button id=again>↻ Revoir</button><button id=all>Questions ↓</button><button id=help>Aide A1</button><button id=proj>Projection</button></div>
+
+</section>
+<article id=work></article>
+<details><summary>Petit dictionnaire · FR → CA</summary>un anniversaire · un aniversari<br>être en retard · fer tard<br>être malade · estar malalt/a<br>prendre des nouvelles · preguntar com està algú<br>un gâteau · un pastís<br>un cadeau · un regal<br>une soirée · una trobada al vespre<br>une chambre · una habitació<br>être seul(e) · estar sol/a<br>être d’accord · estar d’acord<br>avoir de la place · tenir espai<br>prévenir · avisar</details>
+<footer class=row><button onclick="report()">Imprimer / PDF</button><button onclick="if(confirm('Effacer toutes tes réponses ?')){state={};draw(0)}">Recommencer</button></footer><div id=printout></div>
+<script>
+const $=id=>document.getElementById(id), key='amitie-pauses-v2',vid='qpUPQJDjYLc'
+const units=[
+['Départ',0,19,'Qui manque à la fête ?','Écoute les premières secondes. Repère un prénom et une explication.','Qui est absente ? Que pensent ses amis au début ?','Il manque… Les amis pensent qu’elle est…'],
+['01 · La fête',0,60,'Où est Marinette ?','Écoute les deux explications. Choisis la bonne réponse.','Pourquoi Adrien ne téléphone-t-il pas directement à Marinette ? Quand peut-elle écouter son message ?','0:31–0:43 · Il ne veut pas la… Elle peut écouter le message quand…',
+['Que fête le groupe ?','La rentrée|Un anniversaire|La fin des cours',1,'0:00 · Écoute les premiers mots.'],
+['Au début, on pense que Marinette…','est en retard|est en voyage|fait du sport',0,'0:10 · Quelle est la première idée ?'],
+['Puis, que dit une amie après son appel ?','Marinette est au cinéma.|Marinette prépare un gâteau.|Marinette est malade.',2,'0:19 · Elle parle du lit.'],
+['Que veut laisser Adrien ?','Une photo|Un message vocal|Un livre',1,'0:38 · On peut l’écouter plus tard.']],
+['02 · Le gâteau',60,206,'Dans quel ordre ?','Donne un numéro de 1 à 4 à chaque moment. Utilise chaque numéro une seule fois.','Pourquoi le garçon veut-il rentrer chez lui ? Que va-t-il manquer ?','1:18–1:26 · Il veut rentrer pour… Il va manquer…',
+['On chante pour la première fois.','1|2|3|4',2,'2:26 · Avant la déception.'],
+['Un garçon veut rentrer se changer.','1|2|3|4',0,'1:18 · Il parle de ses vêtements.'],
+['On chante une deuxième fois.','1|2|3|4',3,'3:02 · La scène recommence.'],
+['On parle de tourner une assiette.','1|2|3|4',1,'1:46 · Avant le gâteau.']],
+['03 · La soirée',206,310,'Une place pour Sabrina ?','Choisis vrai ou faux. Corrige les deux phrases fausses à l’oral.','Quel problème les filles évoquent-elles à propos de la chambre ? Pourquoi une amie veut-elle aider Sabrina ?','3:43–4:03 · La chambre est… Sabrina est…',
+['Une amie propose d’inviter Sabrina.','Vrai|Faux',0,'3:32 · Quel prénom entends-tu ?'],
+['La chambre de Marinette est très grande.','Vrai|Faux',1,'3:43 · Écoute l’adjectif.'],
+['Une amie explique que Sabrina est seule.','Vrai|Faux',0,'3:56 · Écoute la fin de la phrase.'],
+['Le groupe prépare une soirée sportive.','Vrai|Faux',1,'4:32 · Que veulent-elles regarder ?']],
+['À deux',296,310,'Tu viens à ma soirée ?','Une camarade se sent seule. Invitez-la à une soirée cinéma.','Notre dialogue','4:56–5:10 · Elle remercie son amie. Elle dit que…']]
+let state={};try{state=JSON.parse(localStorage.getItem(key))||{}}catch{}
+let page=0,from=0,to=310
+const tm=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
+function save(){try{localStorage.setItem(key,JSON.stringify(state));$('saved').textContent='✓ Enregistré sur cet appareil'}catch{$('saved').textContent='Pense à enregistrer le PDF'}}
+let embedded=false
+function setClip(a,b){
+ from=a;to=Math.min(310,b)
+ $('direct').href='https://www.youtube.com/watch?v='+vid+'&t='+from+'s'
+ $('direct').textContent='▶ Voir sur YouTube · '+tm(from)+' – '+tm(to)+' ↗'
+ $('outside').textContent='Sur YouTube, mets la vidéo en pause à '+tm(to)+', puis reviens ici.'
+ $('frame').replaceChildren()
+ $('again').hidden=!/^https?:$/.test(location.protocol)
+ $('again').textContent=embedded?'Masquer le lecteur':'Lecteur intégré · arrêt automatique'
+ if(!embedded)return
+ const f=document.createElement('iframe')
+ f.title='Amitié · '+tm(from)+' – '+tm(to)
+ f.referrerPolicy='strict-origin-when-cross-origin'
+ f.allow='encrypted-media; fullscreen'
+ f.src='https://www.youtube.com/embed/'+vid+'?start='+from+'&end='+to+'&playsinline=1&rel=0'
+ $('frame').append(f)
+}
+$('again').onclick=()=>{embedded=!embedded;setClip(from,to)}
+$('direct').onclick=()=>{embedded=false;setClip(from,to)}
+$('all').onclick=()=>{embedded=false;setClip(from,to);document.body.classList.remove('wide');$('proj').textContent='Projection';$('work').scrollIntoView()}
+$('help').onclick=()=>{$('tip').hidden=!$('tip').hidden;$('help').textContent=$('tip').hidden?'Aide A1':'Masquer l’aide'}
+$('proj').onclick=()=>{$('proj').textContent=document.body.classList.toggle('wide')?'Retour':'Projection';scrollTo(0,0)}
+onkeydown=e=>{if(e.key==='Escape'&&document.body.classList.contains('wide'))$('proj').click()}
+const questions=i=>units[i].slice(7),qid=(i,j)=>'r'+i+j,ok=(q,x)=>q[1].split('|')[q[2]]===x
+function score(){let s=0;units.forEach((u,i)=>questions(i).forEach((q,j)=>s+=Number(ok(q,state[qid(i,j)]))));return s}
+const turns=[
+['Salue ton amie et invite-la à voir un film chez toi.','Salut ! Tu veux venir voir un film chez moi ?'],
+['Réagis et demande le jour.','Super ! C’est quel jour ?'],
+['Propose un jour.','Samedi, ça te va ?'],
+['Demande l’heure.','Oui ! À quelle heure ?'],
+['Donne l’heure.','À … heures.'],
+['Demande le lieu précis.','On se retrouve où exactement ?'],
+['Précise le lieu du rendez-vous.','Devant chez moi, près de…'],
+['Accepte et remercie ton amie.','D’accord, merci de m’avoir invitée ! À…']
+]
+function duo(){
+return `<small>04:56 – 05:10 · DERNIÈRE ÉCOUTE</small><label>Comment la personne invitée réagit-elle ? Que dit-elle à son amie ?<textarea data-key="last"></textarea></label>
+<h2>Tu viens à ma soirée ?</h2><p>Une camarade se sent seule. Préparez une invitation pour une soirée cinéma.</p>
+<div class="roles"><div><strong>Élève A · Tu organises</strong><br>Tu invites B à regarder un film chez toi.</div><div><strong>Élève B · Tu es invitée</strong><br>Tu poses des questions et tu réponds à A.</div></div>
+<p>Gardez le même rôle. À tour de rôle, écrivez un message par bulle sur le même écran. <strong>8 messages en tout, 4 par personne.</strong></p>
+<details id="challenge"><summary>Défi A2 · Trouvez une autre date</summary>Gardez les huit bulles. Au message 4, B explique pourquoi elle ne peut pas venir, propose un autre jour et demande l’heure. Au message 5, A accepte la nouvelle date et précise l’heure.<p><i>B — Je ne peux pas samedi parce que je travaille. Et dimanche, à quelle heure ?<br>A — D’accord pour dimanche, à … heures !</i></p></details>
+<output id="counter" aria-live="polite"></output><div id="chat">`+turns.map(([instruction,hint],j)=>`<div class="bubble ${j%2?'even':''}"><label><span class="turn">${j+1} · ${j%2?'B':'A'}</span> &nbsp;${instruction}<textarea rows="1" data-key="turn${j}"></textarea></label><details><summary>Un indice ?</summary>${hint}</details></div>`).join('')+`</div>
+<h2>À vous de jouer !</h2><p>Relisez le dialogue. Vérifiez le jour, l’heure et le lieu. Répétez à deux, puis jouez la scène devant la classe sans tout lire.</p>
+<label>Prénoms, noms et classe<input data-key="name"></label><p>Compréhension · ${score()}/12. Les textes et l’oral sont évalués en classe.</p><button class="go" onclick="report()">Enregistrer en PDF</button>`
+}
+function updateChat(){if(!$('counter'))return;let fields=[...document.querySelectorAll('#chat textarea')];$('counter').textContent=fields.filter(x=>x.value.trim()).length+' / 8 messages';fields.forEach(x=>{x.style.height='auto';x.style.height=(x.scrollHeight+3)+'px'})}
+function draw(i){
+ page=i;let u=units[i];state.page=i;save();setClip(u[1],u[2]);$('tip').textContent='A1 · '+u[6]
+ $('nav').innerHTML=units.map((v,k)=>'<button class="'+(k===i?'on':'')+'" onclick="draw('+k+')">'+v[0]+'</button>').join('')
+ $('work').innerHTML=i===4?duo():'<small>'+tm(u[1])+' – '+tm(u[2])+'</small><h2>'+u[3]+'</h2><p>'+u[4]+'</p>'+questions(i).map((q,j)=>'<label>'+(j+1)+'. '+q[0]+'<select data-key="'+qid(i,j)+'"><option value="">Choisis…</option>'+q[1].split('|').map(v=>'<option>'+v+'</option>').join('')+'</select><output></output></label>').join('')+
+ (questions(i).length?'<button id=check>Vérifier mes réponses</button>':'')+
+ '<b>À l’écoute · Réponds avec tes mots.</b><p>A1 · Deux réponses courtes. A2 · Relie tes idées avec « parce que », « et » ou « quand ».</p>'+
+ '<label>'+u[5]+'<textarea rows="3" data-key="p'+i+'"></textarea></label><button class=go onclick="draw('+(i+1)+')">Continuer →</button>'
+ document.querySelectorAll('[data-key]').forEach(x=>{x.value=state[x.dataset.key]||'';x.oninput=()=>{state[x.dataset.key]=x.value;save();updateChat();if(x.nextElementSibling)x.nextElementSibling.textContent=''}})
+ updateChat();if($('check'))$('check').onclick=()=>questions(i).forEach((q,j)=>{let x=state[qid(i,j)],o=document.querySelectorAll('output')[j];o.className=ok(q,x)?'good':'bad';o.textContent=!x?'Choisis une réponse.':ok(q,x)?'✓ Bravo !':'Réécoute · '+q[3]})
+ scrollTo(0,0)
+}
+function report(){let p=$('printout');p.replaceChildren();function add(s){let d=document.createElement('div');d.textContent=s;p.append(d);return d}
+add('ON L’INVITE ?     /     AMITIÉ     ·     00:00 – 05:10\n'+(state.name||'Nom et classe ___________________')+'     ·     Compréhension '+score()+'/12')
+units.slice(0,4).forEach((u,i)=>{add(u[3]+'\n'+questions(i).map((q,j)=>{let x=state[qid(i,j)];return q[0]+'  '+(x||'—')+(ok(q,x)?' ✓':'')}).join('\n'));add(u[5]+'\n'+(state['p'+i]||'_________________________'))})
+add('À deux · Tu viens à ma soirée ?').className='newpage'
+add((state.name||'Noms et classe __________________')+'\nDernière écoute · Comment réagit la personne invitée ? Que dit-elle ?\n'+(state.last||'—'))
+turns.forEach((t,j)=>{add((j+1)+' · '+(j%2?'B':'A')+'   '+(state['turn'+j]||'_________________________')).className='voice'+(j%2?' even':'')})
+print()}
+draw(state.page||0)
+</script></html>
